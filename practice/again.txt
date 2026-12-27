@@ -1,0 +1,20 @@
+Read 615 descriptions. Completely right: 605 (98%). Single mistakes: 12, in about 6509 facts about hours, classes and lessons.
+Average 0 s each. 
+
+What went wrong, in how many descriptions:
+  absence: 3
+      no. 4357: deepa: Fri 15:35-16:30 instead of []
+      no. 4393: priya: Thu 15:25-16:20 instead of []
+      no. 4454: amina:  instead of [('Wed', '11:00', '12:00')]
+  extra lesson: 2
+      no. 4129: databasemanagementsystems for it2a
+      no. 4347: it for it2a
+  elective: 2
+      no. 4171: how often
+      no. 4359: how often
+  hours: 1
+      no. 4253: ['09:30-10:30', '10:30-11:30', '11:40-12:40', '12:40-13:40', '14:20-15:20', '15:20-16:20', '16:20-17:20', '17:20-18:20'] instead of ['09:30-10:30', '10:30-11:30', '11:40-12:40', '12:40-13:40', '14:10-15:10', '15:10
+  teacher: 1
+      no. 4254: Science for 5C: ['sanjay', 'yusuf'] instead of ['sanjay']
+  missing lesson: 1
+      no. 4332: Web Technology lab for II MECH A

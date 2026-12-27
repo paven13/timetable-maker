@@ -1,0 +1,16 @@
+Read 40 descriptions. Completely right: 34 (85%). Single mistakes: 18, in about 412 facts about hours, classes and lessons.
+Average 28 s each. Finished normally.
+
+What went wrong, in how many descriptions:
+  extra lesson: 4
+      no. 3007: officework for 5c
+      no. 3012: officework for a
+      no. 3018: french for ece1
+      no. 3023: french for iimecha
+  elective: 2
+      no. 3018: [] instead of {'French': 'Nisha', 'German': 'Karthik'}
+      no. 3023: [] instead of {'French': 'Dr John', 'German': 'Prakash'}
+  daily limit: 1
+      no. 3010: john: 0 instead of 4
+  teacher: 1
+      no. 3024: Environmental Science for CSE-A: ['arun', 'kofi'] instead of ['kofi']

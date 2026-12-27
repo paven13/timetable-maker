@@ -1,0 +1,59 @@
+Read 477 descriptions. Completely right: 434 (90%). Single mistakes: 147, in about 5063 facts about hours, classes and lessons.
+Average 30 s each. Finished normally.
+
+What went wrong, in how many descriptions:
+  hours: 11
+      no. 4038: ['08:30-09:15', '09:15-10:00', '11:00-11:45', '11:45-12:30', '12:30-13:15', '13:15-14:00'] instead of ['08:30-09:15', '09:15-10:00', '10:00-10:45', '11:45-12:30', '12:30-13:15', '13:15-14:00']
+      no. 4086: ['09:00-09:50', '09:50-10:40', '10:55-11:45', '11:45-12:35', '12:35-13:25', '13:25-14:15', '14:15-15:05', '15:05-15:55'] instead of ['09:00-09:50', '09:50-10:40', '10:55-11:45', '12:45-13:35', '13:35-14:25', '14:25
+      no. 4170: ['09:00-10:00', '10:00-11:00', '11:00-12:00', '12:00-13:00', '13:30-14:30', '14:30-15:30', '15:30-16:30', '16:30-17:30'] instead of ['09:00-10:00', '10:00-11:00', '11:00-12:00', '12:30-13:30', '13:30-14:30', '14:30
+      no. 4180: ['08:45-09:30', '09:30-10:15', '10:15-11:00', '11:45-12:30', '12:30-13:15', '13:15-14:00', '14:00-14:45'] instead of ['08:45-09:30', '09:30-10:15', '10:15-11:00', '11:00-11:45', '12:30-13:15', '13:15-14:00', '14:00
+  absence: 8
+      no. 4022: david: Mon; Tue; Wed; Thu; Fri instead of []
+      no. 4038: omar: Fri 11:00-11:45 instead of [('Fri', '10:00', '10:45')]
+      no. 4081: harisir: Fri 10:15-11:15 instead of []
+      no. 4219: ravi: Fri instead of [('Fri', '10:00', '10:45')]
+  together: 6
+      no. 4121: Yoga for Grade 7: True instead of False
+      no. 4208: Web Technology lab for CSE-A: True instead of False
+      no. 4216: Fluid Mechanics lab for II MECH A: True instead of False
+      no. 4340: Operating Systems lab for A: True instead of False
+  how often: 5
+      no. 4048: Discrete Maths for IT 2A: 1 instead of 5
+      no. 4177: Web Technology for CSE-A: 1 instead of 2
+      no. 4283: Fluid Mechanics lab for IT 2A: 12 instead of 1
+      no. 4337: Java Programming lab for A: 3 instead of 1
+  how long: 5
+      no. 4048: Discrete Maths for IT 2A: 5 instead of 1
+      no. 4283: Fluid Mechanics lab for IT 2A: 1 instead of 3
+      no. 4337: Java Programming lab for A: 1 instead of 3
+      no. 4347: Digital Electronics lab for IT 2A: 1 instead of 3
+  fixed day: 5
+      no. 4104: Life skills for 11 Commerce: [] instead of ['Tue']
+      no. 4357: Seminar for Grade 7: [] instead of ['Fri']
+      no. 4376: Seminar for Grade 7: [] instead of ['Thu']
+      no. 4393: Placement training for 10A: [] instead of ['Thu']
+  missing lesson: 4
+      no. 4111: Physics for 5C
+      no. 4332: Web Technology lab for II MECH A
+      no. 4349: DBMS for IT 2A
+      no. 4413: Thermodynamics for IT 2A
+  extra lesson: 4
+      no. 4129: databasemanagementsystems for it2a
+      no. 4347: it for it2a
+      no. 4349: dbms for it
+      no. 4413: thermodynamics for it
+  teacher: 3
+      no. 4035: Environmental Science for A: ['ravi'] instead of ['vikram']
+      no. 4121: Yoga for Grade 7: ['lakshmi'] instead of []
+      no. 4312: Seminar for 9A: ['arunsir'] instead of ['arun']
+  elective: 2
+      no. 4171: how often
+      no. 4359: how often
+  daily limit: 2
+      no. 4221: mariamam: 4 instead of 0
+      no. 4226: nishasir: 4 instead of 0
+  classes: 2
+      no. 4349: ['IT', 'IT 2A', 'IT 2B'] instead of ['IT 2A', 'IT 2B']
+      no. 4413: ['IT'] instead of ['IT 2A', 'IT 3A']
+  once a day: 1
+      no. 4048: Discrete Maths for IT 2A

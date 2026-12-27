@@ -1,0 +1,8 @@
+ortools==9.15.6755
+fastapi
+uvicorn
+openpyxl
+pdfplumber
+python-multipart
+pytest
+httpx

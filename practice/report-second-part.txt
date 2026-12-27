@@ -1,0 +1,18 @@
+Read 42 descriptions. Completely right: 36 (85%). Single mistakes: 47, in about 442 facts about hours, classes and lessons.
+Average 29 s each. Finished normally.
+
+What went wrong, in how many descriptions:
+  extra lesson: 2
+      no. 2024: softwareengineering for 2a
+      no. 2035: sciencelab for 9a
+  missing lesson: 2
+      no. 2024: Software Engineering for IT 2A
+      no. 2037: Club for II MECH A
+  fixed period: 1
+      no. 2003: Environmental Science for ECE-1: [3] instead of []
+  absence: 1
+      no. 2009: anitha: Thu 08:00-08:55 instead of []
+  elective: 1
+      no. 2018: how often
+  classes: 1
+      no. 2024: ['2A', '3A'] instead of ['IT 2A', 'IT 3A']

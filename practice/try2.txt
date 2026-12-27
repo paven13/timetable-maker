@@ -1,0 +1,52 @@
+101 31.7 s right
+102 49.2 s right
+103 25.4 s [('absence', "sanjay: Mon 00:00-12:00; Tue 00:00-12:00; Wed 00:00-12:00; Thu 00:00-12:00; Fri 00:00-12:00 instead of [('Mon', '12:00', '23:59'), ('Tue', '12:00', '23:59'), ('Wed', '12:00', '23:59'), ('Thu', '12:00', '23:59'), ('Fri', '12:00', '23:59')]")]
+104 20.2 s right
+105 25.8 s right
+106 27.8 s right
+107 21.3 s [('how often', 'Placement training for II MECH A: 2 instead of 1'), ('how long', 'Placement training for II MECH A: 1 instead of 2'), ('how often', 'Placement training for II MECH B: 2 instead of 1'), ('how long', 'Placement training for II MECH B: 1 instead of 2')]
+108 23.6 s right
+109 33.7 s [('elective', 'how often')]
+110 11.6 s right
+111 24.8 s [('how often', 'Assembly for 6A: 2 instead of 1'), ('how long', 'Assembly for 6A: 1 instead of 2'), ('how often', 'Assembly for 6B: 2 instead of 1'), ('how long', 'Assembly for 6B: 1 instead of 2'), ('how often', 'Assembly for 7A: 2 instead of 1'), ('how long', 'Assembly for 7A: 1 instead of 2'), ('how often', 'Assembly for 7B: 2 instead of 1'), ('how long', 'Assembly for 7B: 1 instead of 2')]
+112 22.6 s right
+113 35.4 s [('hours', "['09:00-09:45', '09:45-10:30', '10:45-11:30', '11:30-12:15', '12:55-13:40', '13:40-14:25'] instead of ['09:00-09:55', '09:55-10:50', '11:05-12:00', '12:00-12:55', '13:35-14:30', '14:30-15:25']"), ('absence', "divya: Tue; Thu instead of [('Mon', '00:00', '23:59'), ('Wed', '00:00', '23:59'), ('Fri', '00:00', '23:59'), ('Sat', '00:00', '23:59')]")]
+114 17.5 s right
+115 63.7 s [('absence', "fatima: Mon; Tue instead of [('Wed', '00:00', '23:59'), ('Thu', '00:00', '23:59'), ('Fri', '00:00', '23:59')]")]
+116 21.2 s [('classes', "['English', 'Geography', 'Maths', 'Science', 'Chemistry', 'Hindi', 'Chemistry lab', 'Club'] instead of ['5C']"), ('missing lesson', 'English for 5C'), ('missing lesson', 'Geography for 5C'), ('missing lesson', 'Maths for 5C'), ('missing lesson', 'Science for 5C'), ('missing lesson', 'Chemistry for 5C'), ('missing lesson', 'Hindi for 5C'), ('missing lesson', 'Chemistry lab for 5C'), ('missing lesson', 'Club for 5C'), ('extra lesson', 'english for english'), ('extra lesson', 'geography for geography'), ('extra lesson', 'maths for maths'), ('extra lesson', 'science for science'), ('
+117 29.4 s right
+118 17.3 s right
+119 29.7 s right
+120 21.8 s [('absence', "arun: Mon 00:00-12:00; Tue 00:00-12:00; Wed 00:00-12:00; Thu 00:00-12:00; Fri 00:00-12:00 instead of [('Mon', '12:00', '23:59'), ('Tue', '12:00', '23:59'), ('Wed', '12:00', '23:59'), ('Thu', '12:00', '23:59'), ('Fri', '12:00', '23:59')]")]
+121 26.7 s right
+122 33.0 s right
+123 24.9 s [('hours', "['08:00-08:45', '08:45-09:30', '09:40-10:25', '11:25-12:10', '12:10-12:55', '12:55-13:40', '13:40-14:25'] instead of ['08:00-08:50', '08:50-09:40', '09:50-10:40', '11:40-12:30', '12:30-13:20', '13:20-14:10', '14:10-15:00']")]
+124 26.0 s right
+125 19.0 s right
+
+Read 25 descriptions. Completely right: 16 (64%). Single mistakes: 37, in about 262 facts about hours, classes and lessons.
+Average 27 s each. 
+
+What went wrong, in how many descriptions:
+  absence: 4
+      no. 103: sanjay: Mon 00:00-12:00; Tue 00:00-12:00; Wed 00:00-12:00; Thu 00:00-12:00; Fri 00:00-12:00 instead of [('Mon', '12:00', '23:59'), ('Tue', '12:00', '23:59'), ('Wed', '12:00', '23:59'), ('Thu', '12:00', '23:59'), ('F
+      no. 113: divya: Tue; Thu instead of [('Mon', '00:00', '23:59'), ('Wed', '00:00', '23:59'), ('Fri', '00:00', '23:59'), ('Sat', '00:00', '23:59')]
+      no. 115: fatima: Mon; Tue instead of [('Wed', '00:00', '23:59'), ('Thu', '00:00', '23:59'), ('Fri', '00:00', '23:59')]
+      no. 120: arun: Mon 00:00-12:00; Tue 00:00-12:00; Wed 00:00-12:00; Thu 00:00-12:00; Fri 00:00-12:00 instead of [('Mon', '12:00', '23:59'), ('Tue', '12:00', '23:59'), ('Wed', '12:00', '23:59'), ('Thu', '12:00', '23:59'), ('Fri
+  how long: 2
+      no. 107: Placement training for II MECH A: 1 instead of 2
+      no. 111: Assembly for 6A: 1 instead of 2
+  how often: 2
+      no. 107: Placement training for II MECH A: 2 instead of 1
+      no. 111: Assembly for 6A: 2 instead of 1
+  hours: 2
+      no. 113: ['09:00-09:45', '09:45-10:30', '10:45-11:30', '11:30-12:15', '12:55-13:40', '13:40-14:25'] instead of ['09:00-09:55', '09:55-10:50', '11:05-12:00', '12:00-12:55', '13:35-14:30', '14:30-15:25']
+      no. 123: ['08:00-08:45', '08:45-09:30', '09:40-10:25', '11:25-12:10', '12:10-12:55', '12:55-13:40', '13:40-14:25'] instead of ['08:00-08:50', '08:50-09:40', '09:50-10:40', '11:40-12:30', '12:30-13:20', '13:20-14:10', '14:10-
+  elective: 1
+      no. 109: how often
+  classes: 1
+      no. 116: ['English', 'Geography', 'Maths', 'Science', 'Chemistry', 'Hindi', 'Chemistry lab', 'Club'] instead of ['5C']
+  missing lesson: 1
+      no. 116: English for 5C
+  extra lesson: 1
+      no. 116: english for english

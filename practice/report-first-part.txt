@@ -1,0 +1,22 @@
+Read 41 descriptions. Completely right: 32 (78%). Single mistakes: 18, in about 430 facts about hours, classes and lessons.
+Average 34 s each. Finished normally.
+
+What went wrong, in how many descriptions:
+  missing lesson: 3
+      no. 1002: Microprocessors lab for C
+      no. 1007: Physics lab for 9A
+      no. 1028: Assembly for II MECH A
+  extra lesson: 3
+      no. 1014: hodmeeting for csea
+      no. 1016: elective for it2a
+      no. 1041: elective for it2a
+  hours: 1
+      no. 1006: ['09:00-09:44', '09:44-10:28', '10:28-11:11', '11:11-11:54', '12:34-13:17', '13:17-14:00'] instead of ['09:00-09:45', '09:45-10:30', '10:30-11:15', '11:15-12:00', '12:30-13:15', '13:15-14:00']
+  fixed period: 1
+      no. 1014: Sports for CSE-A: [7] instead of ['last']
+  fixed day: 1
+      no. 1018: Computer Networks for ECE-1: ['Mon', 'Tue'] instead of []
+  days: 1
+      no. 1037: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] instead of ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat')
+  absence: 1
+      no. 1037: yusuf: Mon 12:00-23:59; Tue 12:00-23:59; Wed 12:00-23:59; Thu 12:00-23:59; Fri 12:00-23:59 instead of [('Mon', '12:00', '23:59'), ('Tue', '12:00', '23:59'), ('Wed', '12:00', '23:59'), ('Thu', '12:00', '23:59'), ('F

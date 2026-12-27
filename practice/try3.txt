@@ -1,0 +1,26 @@
+201 26.8 s right
+202 55.3 s right
+203 30.4 s right
+204 27.5 s right
+205 43.0 s right
+206 97.1 s right
+207 22.5 s right
+208 24.6 s right
+209 22.9 s right
+210 66.4 s right
+211 68.9 s right
+212 22.1 s right
+213 63.8 s [('missing lesson', 'DBMS for CSE-B')]
+214 56.1 s right
+215 30.2 s right
+216 48.7 s right
+217 45.9 s right
+218 68.5 s [('missing lesson', 'Computer Networks lab for II MECH B')]
+
+Read 18 descriptions. Completely right: 16 (88%). Single mistakes: 2, in about 200 facts about hours, classes and lessons.
+Average 46 s each. 
+
+What went wrong, in how many descriptions:
+  missing lesson: 2
+      no. 213: DBMS for CSE-B
+      no. 218: Computer Networks lab for II MECH B

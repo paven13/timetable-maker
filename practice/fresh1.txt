@@ -1,0 +1,11 @@
+10001 62.9 s right
+10002 51.1 s [('days', "['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] instead of ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat')"), ('once a day', 'Probability and Statistics for IT 2A'), ('once a day', 'Probability and Statistics for IT 3A'), ('once a day', 'Microprocessors for IT 2A'), ('once a day', 'Microprocessors for IT 3A')]
+10003 28.9 s [('daily limit', 'lakshmi: 2 instead of 0')]
+10004 24.5 s right
+10005 22.4 s right
+10006 82.6 s [('days', "['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] instead of ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat')"), ('once a day', 'Management for ECE-1'), ('once a day', 'Management for ECE-2'), ('once a day', 'Management for ECE-3'), ('once a day', 'Operating Systems for ECE-1'), ('once a day', 'Operating Systems for ECE-2'), ('once a day', 'Operating Systems for ECE-3')]
+10007 42.3 s right
+10008 72.4 s [('teacher', "Sports for IT 2A: ['pedro'] instead of []"), ('teacher', "Sports for IT 2B: ['omar'] instead of []"), ('absence', "joseph: Mon; Tue; Wed; Thu; Fri 12:00-23:59 instead of [('Fri', '00:00', '10:00')]")]
+10009 31.0 s [('before lunch', 'Discrete Maths for A: []'), ('before lunch', 'Discrete Maths for B: []'), ('daily limit', 'discretemaths: 2 instead of 0')]
+10010 34.1 s [('how often', 'Probability and Statistics for B: 1 instead of 3'), ('fixed day', "Probability and Statistics for B: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] instead of []"), ('extra lesson', 'probabilityandstatistics for a')]
+10011 44.0 s right

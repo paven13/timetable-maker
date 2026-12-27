@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timetable maker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#message">Skip to the message box</a>
+<header id="top">
+  <button type="button" id="sidebar" aria-controls="side" title="Hide or show the sidebar" aria-label="Sidebar"></button>
+  <div id="brand"><img id="logo" alt="" hidden><strong id="school"></strong></div>
+  <div id="panes" role="group" aria-label="Screen"><button value="chat">Chat</button><button value="table">Timetable</button></div>
+</header>
+<nav id="side" aria-label="Timetables">
+  <div id="files"></div>
+  <div id="recents"></div>
+</nav>
+<section id="talk" aria-label="Chat">
+  <div id="chat"></div>
+  <form id="ask">
+    <div id="file"></div>
+    <textarea id="message" rows="1" aria-label="Message" placeholder="Write a rule, a change or a question"></textarea>
+    <div id="bar">
+      <button type="button" id="attach" aria-label="Attach an Excel, PDF or photo" title="Attach an Excel, PDF or photo"></button>
+      <button id="send">Send</button>
+    </div>
+  </form>
+</section>
+<main id="main" tabindex="-1" aria-label="Timetable"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

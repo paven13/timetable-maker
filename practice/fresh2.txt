@@ -1,0 +1,30 @@
+10021 77.3 s right
+10022 43.1 s right
+10023 30.0 s right
+10024 21.5 s right
+10025 29.4 s right
+10026 27.1 s [('extra lesson', 'ai/cybersecurity for iimecha'), ('extra lesson', 'ai/cybersecurity for iimechb')]
+10027 24.8 s right
+10028 27.8 s right
+10029 46.7 s right
+10030 18.2 s right
+10031 23.2 s right
+10032 23.9 s right
+10033 22.8 s right
+10034 27.8 s right
+10035 22.4 s right
+10036 24.2 s right
+10037 45.5 s right
+10038 38.0 s [('limit of one subject', 'Signals and Systems for CSE-A'), ('limit of one subject', 'Signals and Systems for CSE-B')]
+10039 26.5 s right
+10040 60.1 s [('extra lesson', 'biology for 8'), ('extra lesson', 'othersubjects for 7'), ('extra lesson', 'othersubjects for 8')]
+
+Read 20 descriptions. Completely right: 17 (85%). Single mistakes: 7, in about 229 facts about hours, classes and lessons.
+Average 33 s each. 
+
+What went wrong, in how many descriptions:
+  extra lesson: 2
+      no. 10026: ai/cybersecurity for iimecha
+      no. 10040: biology for 8
+  limit of one subject: 1
+      no. 10038: Signals and Systems for CSE-A

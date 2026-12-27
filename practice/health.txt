@@ -1,0 +1,1 @@
+04:09 paused: {'ram_free_gb': 1.4, 'commit_free_gb': 1.1, 'gpu_c': 57, 'plugged_in': True}
