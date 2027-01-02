@@ -5,7 +5,7 @@ The small model mixes these up when a message holds many of them. They are read 
 import math
 import re
 
-from core import LAB, WEEK
+from core import WEEK
 
 NUMBER = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten".split())} | {"once": 1, "twice": 2, "thrice": 3, "single": 1}
 N = r"(\d{1,2}|once|twice|thrice|one|two|three|four|five|six)"
@@ -18,7 +18,7 @@ LIMITS = (  # (pattern, what the number means)
     (rf"\b(once)\s+{A_DAY}", 0))
 OTHERS = r"\b(?:(?:all |the )*(?:other|remaining|rest of the|rest|same|every|each|all|any|no|a|one)(?: \w+)? (?:subject|lesson)s?|(?:all |the )?others|everything else|the rest)\b"
 PEOPLE = r"\b(?:teachers?|staff|faculty|nobody|no one|everyone|everybody|sir|mam|madam|class(?:es)?|sections?|students?)\b"
-ONE_LAB = r"\b(?:at most|only|max\w*(?: of)?|not? more than)\s+(?:1|one)\s+lab(?:oratory)?\b[^.]{0,30}\bday\b|\bno two labs?\b[^.]{0,30}\bday\b"
+ONE_LAB = r"\b(?:at most|only|max\w*(?: of)?|not? more than)\s+(?:1|one)\s+(?:lab(?:oratory)?|(?:2|3)[ -]periods? session)\b[^.]{0,30}\bday\b|\bno two labs?\b[^.]{0,30}\bday\b"
 DAYS = r"(mon|tue|wed|thu|fri|sat|sun)[a-z]*"
 CLASS_TEACHER = r"\b(?:class|home ?room|form)[ -]?(?:teacher|in-?charge|advis[eo]r|tutor)s?\b"
 NOT = r"\b(?:not|no|never|avoid|don'?t|cannot|can'?t|shouldn'?t|without)\b"
@@ -149,11 +149,48 @@ def unapplied(text, d, used):
     return list(dict.fromkeys(out))
 
 
+ROW = re.compile(r"^\W*(period\s*\w+|break|lunch|interval|recess)\b[^\d\n]{0,12}?(\d{1,2})[.:](\d{2})\s*(?:to|-|\u2013)\s*(\d{1,2})[.:](\d{2})\W*$", re.I | re.M)
+
+
+def listed_timings(text, d):
+    """"Period one 8.45 to 9.35", one row to a line: the day is exactly these rows, whatever the model made of them."""
+    found = list(ROW.finditer(text))
+    rows = []
+    for m in found:
+        a, b = (f"{int(h) + 12 if int(h) < 7 else int(h):02}:{mm}" for h, mm in (m.group(2, 3), m.group(4, 5)))  # 1.25 is 13:25
+        rows.append({"start": a, "end": b, "break": not m[1].lower().startswith("period")})
+    lessons = sum(not r["break"] for r in rows)
+    if lessons < 3 or len(d["timings"]) != 1 or [r["start"] for r in rows] != sorted({r["start"] for r in rows}):
+        return []  # a second list (another day or another set of classes) is left to the reader
+    t = d["timings"][0]
+    t["periods"] = rows
+    for day, short in (t.get("exceptions") or {}).items():
+        keep = sum(not r["break"] for r in short)
+        t["exceptions"][day] = [r for i, r in enumerate(rows) if sum(not x["break"] for x in rows[:i + 1]) <= keep]
+    # "a session is in periods 1 to 3" may run over a tea break; lunch still stops it
+    number = [i for i, r in enumerate(rows) if not r["break"]]
+    for s in re.split(r"[.\n]", text):
+        if re.search(r"\b(?:labs?|sessions?|projects?|blocks?)\b", s, re.I):
+            for a, z in re.findall(r"\b(\d)\s*(?:to|-)\s*(\d)\b", s):
+                if 0 < int(a) < int(z) <= len(number):
+                    inside = rows[number[int(a) - 1]:number[int(z) - 1]]
+                    if any(r["break"] and _minutes(r["end"]) - _minutes(r["start"]) < 30 for r in inside):
+                        d["sessions_cross_short_breaks"] = True
+    return [m[0] for m in found]
+
+
+def _minutes(clock):
+    h, m = clock.split(":")
+    return int(h) * 60 + int(m)
+
+
 def apply_wishes(text, d):
     """Changes d. Returns (touched lessons, sentences understood, assumptions, problems, the user's own sentences that were used)."""
     touched, said, assumed, problems, used = [], [], [], [], []
     if not d["lessons"] or not text:
         return touched, said, assumed, problems, used
+    if listed_timings(text, d):
+        said.append("The periods and breaks are exactly the ones you listed.")
     subjects = {n["subject"] for n in d["lessons"]}
     classes = [c["name"] for c in d["classes"]]
     called = {}  # how a teacher may be written -> the name in the data
@@ -215,8 +252,8 @@ def apply_wishes(text, d):
                     touched.append(n)
                     used.append(s)
         if re.search(ONE_LAB, s, re.I):
-            d["one_lab_a_day"] = True
-            said.append("A class has at most 1 lab session a day.")
+            d["one_lab_a_day"] = "session" if re.search(r"periods? session", s, re.I) else True
+            said.append("A class has at most 1 lab or long session a day.")
             used.append(s)
 
         # who takes which class

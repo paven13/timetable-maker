@@ -3,7 +3,8 @@
 Makes clash-free timetables for any school or college from its own timings, teachers, rooms and rules.
 
 **Start:** double-click `start.bat`, or run `.venv\Scripts\python app.py`, then open http://127.0.0.1:8000.
-Type the hours, classes, teachers, subjects and rules in the chat to get a timetable. Then type changes, or ask questions such as "who can cover for Sita on Monday first period?".
+Fill in the four steps (timings, staff and rooms, classes and subjects, rules) and press Make the timetable. This needs no language model.
+To type in your own words instead, press Use chat. Type the hours, classes, teachers, subjects and rules in the chat to get a timetable. Then type changes, or ask questions such as "who can cover for Sita on Monday first period?".
 Hide panel hides the timetable while you chat; Show timetable brings it back. Times are shown in 12-hour form.
 Attach an Excel file, PDF or photo with the paper clip or by dropping it on the page: a list of lessons or a finished timetable both work. Attach a picture and write "logo" to print it on every page.
 To edit all rules in a sheet, use Print or save, Save all rules as Excel, and attach the changed file again.
@@ -23,9 +24,8 @@ To use another model, set `TIMETABLE_MODEL`.
 - `facts.py`: looks up and counts the exact facts for each question
 - `exam.py`: about 100 questions with checked answers for the real model, `exam.py cover free` runs only those groups
 - `reader.py`: turns Excel, PDF and photo files into text, and counts the lessons in a timetable grid
-- `excel.py`, `app.py`, `static/`: Excel files, local server, web pages
+- `excel.py`, `app.py`, `static/`: Excel files, local server, web pages (`static/setup.js` is the step-by-step form)
 - `bench.py`: speed test with 150 teachers and 60 classes
-- `samples/`: put real timetables here, with staff names removed
 
 **Tests:** `.venv\Scripts\python -m pytest tests`
 

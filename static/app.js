@@ -17,7 +17,7 @@ function h(tag, props = {}, ...kids) {
     else if (k in e && typeof v !== "string") e[k] = v;
     else if (v != null) e.setAttribute(k, v);
   }
-  e.append(...kids.flat().filter(k => k != null && k !== false));
+  e.append(...kids.flat(Infinity).filter(k => k != null && k !== false));
   return e;
 }
 const $ = id => document.getElementById(id);
@@ -107,7 +107,7 @@ $("sidebar").addEventListener("click", () => sideBar(document.body.classList.con
 sideBar(localStorage.getItem("timetable-sidebar") !== "0");
 function render() {
   const main = $("main"), y = main.scrollTop, x = main.querySelector(".scroll")?.scrollLeft || 0, chatY = $("chat").scrollTop;
-  const shown = !!S.timetable && !(folded && matchMedia("(min-width: 901px)").matches);
+  const shown = !!S.timetable && (form() || !(folded && matchMedia("(min-width: 901px)").matches));
   document.body.classList.toggle("has-table", shown);
   $("unfold").hidden = !S.timetable || shown;
   document.body.classList.toggle("empty", !S.timetable && !S.chat.length);
@@ -123,7 +123,9 @@ function render() {
     h("button", { title: title(d), onclick: () => replaceSchool(d, "Opened the earlier timetable.", i) }, title(d))));
   main.scrollTop = y; $("chat").scrollTop = chatY;
   const sc = main.querySelector(".scroll"); if (sc) sc.scrollLeft = x;
+  window.afterRender?.(); // the form, in setup.js
 }
+const form = () => localStorage.getItem("timetable-mode") !== "chat"; // the form is the normal screen
 let folded = localStorage.getItem("timetable-folded") === "1"; // the timetable panel is hidden, the chat has the whole screen
 function fold(on) { folded = on; localStorage.setItem("timetable-folded", on ? "1" : "0"); render(); bottom(); (on ? $("unfold") : document.querySelector(".fold"))?.focus(); }
 matchMedia("(min-width: 901px)").addEventListener("change", () => render());
@@ -424,6 +426,7 @@ async function send(text, file = null) {
   await answer(parts);
 }
 async function answer(parts) {
+  if (form()) return build();
   seconds = Math.max(seconds, S.lessons.length > 300 ? 180 : 10);
   render(); bottom();
   if (await generate()) say({ role: "bot", text: readyText(), parts, table: true });

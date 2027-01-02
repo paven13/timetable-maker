@@ -90,7 +90,8 @@ class School:
         if not self.days:
             self.problems.append("Choose at least one working day.")
         self.prefs = {k: LEVELS.get((data.get("preferences") or {}).get(k, v), LEVELS[v]) for k, v in PREFERENCES.items()}
-        self.one_lab = bool(data.get("one_lab_a_day"))
+        self.one_lab = data.get("one_lab_a_day")
+        self.cross_breaks = bool(data.get("sessions_cross_short_breaks"))
         self.in_a_row = data.get("max_in_a_row") or 0
         self.block_starts = data.get("block_starts") or {}
         self.subjects = self._named("subjects", "subject")
@@ -176,7 +177,7 @@ class School:
                         break
                     last = b
                     if p.get("break"):
-                        run += 1
+                        run += 0 if self.cross_breaks and b - a < 30 else 1
                     else:
                         rows.append((a, b, run))
                 self.grid[name][day] = rows
@@ -435,7 +436,7 @@ def check(school, entries):
     for label, _, ls in school.student_sets() if school.one_lab else []:
         for day in school.days:
             for w in "AB":
-                mine = [x for x in placed if x[2] == day and x[1] in ls and w in x[1]["weeks"] and x[1]["length"] > 1 and LAB.search(x[1]["subject"])]
+                mine = [x for x in placed if x[2] == day and x[1] in ls and w in x[1]["weeks"] and x[1]["length"] > 1 and (school.one_lab == "session" or LAB.search(x[1]["subject"]))]
                 if len(mine) > 1:
                     report(f"{label} has {len(mine)} lab sessions on {day}.", *[x[0] for x in mine])
                     break

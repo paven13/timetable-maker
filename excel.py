@@ -40,7 +40,8 @@ def data_to_xlsx(d):
     rows = {k: [] for k in SHEETS}
     rows["School"] = [["Name", d.get("name", "")], ["Days", ", ".join(d.get("days", []))]]
     rows["School"] += [[k, (d.get("preferences") or {}).get(k, v)] for k, v in PREFERENCES.items()]
-    rows["School"] += [["One lab a day", "Yes"]] if d.get("one_lab_a_day") else []
+    rows["School"] += [["One lab a day", "Any long lesson" if d["one_lab_a_day"] == "session" else "Yes"]] if d.get("one_lab_a_day") else []
+    rows["School"] += [["Sessions may run over short breaks", "Yes"]] if d.get("sessions_cross_short_breaks") else []
     rows["School"] += [["Most periods in a row", d["max_in_a_row"]]] if d.get("max_in_a_row") else []
     rows["School"] += [[f"{k.capitalize()} can start in period", ", ".join(map(str, v))] for k, v in (d.get("block_starts") or {}).items()]
     for t in d.get("timings", []):
@@ -111,8 +112,10 @@ def xlsx_to_data(content):
     settings = {k: v for _, (k, v) in rows("School")}
     d = {"name": settings.get("Name", ""), "days": _list(settings.get("Days", "")),
          "preferences": {k: settings.get(k) or v for k, v in PREFERENCES.items()}, "timings": [], "pins": []}
-    if yes(settings.get("One lab a day", "")):
-        d["one_lab_a_day"] = True
+    if yes(settings.get("One lab a day", "")) or str(settings.get("One lab a day", "")).lower().startswith("any"):
+        d["one_lab_a_day"] = "session" if str(settings.get("One lab a day", "")).lower().startswith("any") else True
+    if str(settings.get("Sessions may run over short breaks", "")).lower() == "yes":
+        d["sessions_cross_short_breaks"] = True
     if str(settings.get("Most periods in a row", "")).isdigit():
         d["max_in_a_row"] = int(settings["Most periods in a row"])
     for kind in ("lab", "project"):

@@ -124,7 +124,7 @@ class Model:
         self.sets = list(self.s.student_sets())
         for label, _, ls in self.sets:
             self._cover(self._terms(ls), lambda *_: 1, f"{label} can have only one lesson at a time")
-            labs = [n for n in ls if n["length"] > 1 and LAB.search(n["subject"])] if self.s.one_lab else []
+            labs = [n for n in ls if n["length"] > 1 and (self.s.one_lab == "session" or LAB.search(n["subject"]))] if self.s.one_lab else []
             for day in self.s.days if labs else []:
                 for w in "AB":
                     self._limit([self.x[n["id"], sl] for n in labs if w in n["weeks"] for sl in n["slots"] if sl[0] == day], 1,

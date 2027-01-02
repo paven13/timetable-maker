@@ -6,7 +6,7 @@ from fastapi import Body, Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from chat import ChatError, ask_model, blank, chat
+from chat import ChatError, chat
 from core import InputError, School, check, twelve
 from excel import data_to_xlsx, timetable_to_xlsx
 from reader import read
@@ -83,19 +83,10 @@ def api_export(data: dict = Body(), entries: list | None = Body(None)):
         raise HTTPException(400, twelve("\n".join(e.problems)))
 
 
-def warm_up():
-    """Load the language model at the start: the first load from disk can take minutes."""
-    try:
-        ask_model("hello", blank())
-    except ChatError:
-        pass  # the chat itself tells the user what is wrong
-
-
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 if __name__ == "__main__":
     import uvicorn
     import webbrowser
-    threading.Thread(target=warm_up, daemon=True).start()
     threading.Timer(1, webbrowser.open, ["http://127.0.0.1:8000"]).start()
     uvicorn.run(app, host="127.0.0.1", port=8000)

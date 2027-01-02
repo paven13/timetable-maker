@@ -12,12 +12,14 @@
 <header id="top">
   <button type="button" id="sidebar" aria-controls="side" title="Hide or show the sidebar" aria-label="Sidebar"></button>
   <div id="brand"><img id="logo" alt="" hidden><strong id="school"></strong></div>
+  <button type="button" id="tab" class="btn" hidden></button>
   <div id="panes" role="group" aria-label="Screen"><button value="chat">Chat</button><button value="table">Timetable</button></div>
 </header>
 <nav id="side" aria-label="Timetables">
   <div id="files"></div>
   <div id="recents"></div>
 </nav>
+<section id="setup" aria-label="Timetable details"></section>
 <section id="talk" aria-label="Chat">
   <div id="chat"></div>
   <form id="ask">
@@ -33,5 +35,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="print"></div>
 <script src="/static/app.js"></script>
+<script src="/static/setup.js"></script>
 </body>
 </html>
